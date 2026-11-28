@@ -77,5 +77,17 @@ assert_fg("TelescopeSelectionCaret", palette.saber)
 assert_fg("TelescopeMatching", palette.saber_glow)
 assert_fg("TelescopePreviewTitle", palette.bg)
 
+-- Blink.cmp
+assert_highlight("BlinkCmpMenuBorder", palette.crimson)
+assert_highlight("BlinkCmpDoc")
+assert_highlight("BlinkCmpSignatureHelp")
+
+assert_fg("BlinkCmpMenuBorder", palette.crimson)
+assert_fg("BlinkCmpLabelMatch", palette.saber_glow)
+assert_fg("BlinkCmpKindFunction", palette.crystal)
+assert_fg("BlinkCmpKindKeyword", palette.armor_red)
+assert_fg("BlinkCmpKindSnippet", palette.saber)
+assert_fg("BlinkCmpSignatureHelpActiveParameter", palette.saber)
+
 print("zero.nvim smoke test: OK\n")
 

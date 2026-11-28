@@ -21,6 +21,7 @@ function M.load()
     -- Plugin integrations
     require("zero.integrations.gitsigns").apply()
     require("zero.integrations.telescope").apply()
+    require("zero.integrations.blink").apply()
 end
 
 return M
