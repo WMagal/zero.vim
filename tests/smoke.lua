@@ -17,8 +17,6 @@ local normal = vim.api.nvim_get_hl(0, {
 assert(normal.fg ~= nil, "Normal foreground was not defined")
 assert(normal.bg ~= nil, "Normal background was not defined")
 
-print("zero.nvim smoke test: OK")
-
 local function assert_highlight(group)
     local hl = vim.api.nvim_get_hl(0, {
         name = group,
@@ -88,6 +86,21 @@ assert_fg("BlinkCmpKindFunction", palette.crystal)
 assert_fg("BlinkCmpKindKeyword", palette.armor_red)
 assert_fg("BlinkCmpKindSnippet", palette.saber)
 assert_fg("BlinkCmpSignatureHelpActiveParameter", palette.saber)
+
+-- Neo-tree
+assert_highlight("NeoTreeNormal")
+assert_highlight("NeoTreeCursorLine")
+assert_highlight("NeoTreeDirectoryName")
+assert_highlight("NeoTreeRootName")
+
+assert_fg("NeoTreeRootName", palette.armor_red)
+assert_fg("NeoTreeDirectoryName", palette.crystal)
+assert_fg("NeoTreeFileNameOpened", palette.crystal_light)
+
+assert_fg("NeoTreeGitAdded", palette.saber)
+assert_fg("NeoTreeGitModified", palette.gold)
+assert_fg("NeoTreeGitDeleted", palette.error)
+assert_fg("NeoTreeGitUntracked", palette.saber_dim)
 
 print("zero.nvim smoke test: OK\n")
 
