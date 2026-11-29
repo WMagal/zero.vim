@@ -102,5 +102,32 @@ assert_fg("NeoTreeGitModified", palette.gold)
 assert_fg("NeoTreeGitDeleted", palette.error)
 assert_fg("NeoTreeGitUntracked", palette.saber_dim)
 
+local icons = require("zero.icons")
+
+assert(
+    vim.fn.char2nr(icons.neotree.icon.folder_closed) == 0xE5FF,
+    "Invalide closed folder icon"
+)
+
+assert(
+    vim.fn.char2nr(icons.neotree.icon.folder_open) == 0xE5FE,
+    "Invalide open folder icon"
+)
+
+assert(
+    vim.fn.char2nr(icons.devicons.lua.icon) == 0xE620,
+    "Invalide Lua icon"
+)
+
+assert(
+    icons.devicons.cpp.color == palette.armor_red,
+    "Invalide C++ icon color"
+)
+
+assert(
+    icons.devicons.md.color == palette.saber,
+    "Invalide Markdown icon color"
+)
+
 print("zero.nvim smoke test: OK\n")
 
