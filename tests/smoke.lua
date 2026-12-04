@@ -17,8 +17,6 @@ local normal = vim.api.nvim_get_hl(0, {
 assert(normal.fg ~= nil, "Normal foreground was not defined")
 assert(normal.bg ~= nil, "Normal background was not defined")
 
-print("zero.nvim smoke test: OK")
-
 local function assert_highlight(group)
     local hl = vim.api.nvim_get_hl(0, {
         name = group,
@@ -64,6 +62,72 @@ assert_fg("GitSignsAdd", palette.saber)
 assert_fg("GitSignsChange", palette.gold)
 assert_fg("GitSignsDelete", palette.error)
 assert_fg("GitSignsUntracked", palette.saber_dim)
+
+-- Telescope
+assert_highlight("TelescopeNormal")
+assert_highlight("TelescopePromptNormal")
+assert_highlight("TelescopeResultsNormal")
+assert_highlight("TelescopePreviewNormal")
+
+assert_fg("TelescopePromptBorder", palette.zero_red)
+assert_fg("TelescopePromptPrefix", palette.saber)
+assert_fg("TelescopeSelectionCaret", palette.saber)
+assert_fg("TelescopeMatching", palette.saber_glow)
+assert_fg("TelescopePreviewTitle", palette.bg)
+
+-- Blink.cmp
+assert_highlight("BlinkCmpMenuBorder", palette.crimson)
+assert_highlight("BlinkCmpDoc")
+assert_highlight("BlinkCmpSignatureHelp")
+
+assert_fg("BlinkCmpMenuBorder", palette.crimson)
+assert_fg("BlinkCmpLabelMatch", palette.saber_glow)
+assert_fg("BlinkCmpKindFunction", palette.crystal)
+assert_fg("BlinkCmpKindKeyword", palette.armor_red)
+assert_fg("BlinkCmpKindSnippet", palette.saber)
+assert_fg("BlinkCmpSignatureHelpActiveParameter", palette.saber)
+
+-- Neo-tree
+assert_highlight("NeoTreeNormal")
+assert_highlight("NeoTreeCursorLine")
+assert_highlight("NeoTreeDirectoryName")
+assert_highlight("NeoTreeRootName")
+
+assert_fg("NeoTreeRootName", palette.armor_red)
+assert_fg("NeoTreeDirectoryName", palette.crystal)
+assert_fg("NeoTreeFileNameOpened", palette.crystal_light)
+
+assert_fg("NeoTreeGitAdded", palette.saber)
+assert_fg("NeoTreeGitModified", palette.gold)
+assert_fg("NeoTreeGitDeleted", palette.error)
+assert_fg("NeoTreeGitUntracked", palette.saber_dim)
+
+local icons = require("zero.icons")
+
+assert(
+    vim.fn.char2nr(icons.neotree.icon.folder_closed) == 0xE5FF,
+    "Invalide closed folder icon"
+)
+
+assert(
+    vim.fn.char2nr(icons.neotree.icon.folder_open) == 0xE5FE,
+    "Invalide open folder icon"
+)
+
+assert(
+    vim.fn.char2nr(icons.devicons.lua.icon) == 0xE620,
+    "Invalide Lua icon"
+)
+
+assert(
+    icons.devicons.cpp.color == palette.armor_red,
+    "Invalide C++ icon color"
+)
+
+assert(
+    icons.devicons.md.color == palette.saber,
+    "Invalide Markdown icon color"
+)
 
 print("zero.nvim smoke test: OK\n")
 

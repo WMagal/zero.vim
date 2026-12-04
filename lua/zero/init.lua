@@ -20,6 +20,9 @@ function M.load()
 
     -- Plugin integrations
     require("zero.integrations.gitsigns").apply()
+    require("zero.integrations.telescope").apply()
+    require("zero.integrations.blink").apply()
+    require("zero.integrations.neotree").apply()
 end
 
 return M
