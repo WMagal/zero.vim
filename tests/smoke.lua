@@ -106,27 +106,55 @@ local icons = require("zero.icons")
 
 assert(
     vim.fn.char2nr(icons.neotree.icon.folder_closed) == 0xE5FF,
-    "Invalide closed folder icon"
+    "Invalid closed folder icon"
 )
 
 assert(
     vim.fn.char2nr(icons.neotree.icon.folder_open) == 0xE5FE,
-    "Invalide open folder icon"
+    "Invalid open folder icon"
 )
 
 assert(
     vim.fn.char2nr(icons.devicons.lua.icon) == 0xE620,
-    "Invalide Lua icon"
+    "Invalid Lua icon"
 )
 
 assert(
     icons.devicons.cpp.color == palette.armor_red,
-    "Invalide C++ icon color"
+    "Invalid C++ icon color"
 )
 
 assert(
     icons.devicons.md.color == palette.saber,
-    "Invalide Markdown icon color"
+    "Invalid Markdown icon color"
+)
+
+-- Lualine
+local lualine_theme = require("lualine.themes.zero")
+
+assert(
+    lualine_theme.normal.a.bg == palette.armor_red,
+    "Invalid Lualine normal mode code"
+)
+
+assert(
+    lualine_theme.visual.a.bg == palette.crystal,
+    "Invalid Lualine insert mode color"
+)
+
+assert(
+    lualine_theme.command.a.bg == palette.gold,
+    "Invalid Lualine command mode color"
+)
+
+assert(
+    lualine_theme.replace.a.bg == palette.error,
+    "Invalid Lualine replace mode color"
+)
+
+assert(
+    lualine_theme.normal.a.gui == "bold",
+    "Invalide Lualine text style"
 )
 
 print("zero.nvim smoke test: OK\n")
